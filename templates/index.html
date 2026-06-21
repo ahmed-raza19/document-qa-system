@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Q&A</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+    <main class="page-shell">
+        <section class="hero-panel">
+            <div>
+                <span class="eyebrow">Document Intelligence</span>
+                <h1>Ask PDFs smarter.</h1>
+                <p>
+                    Upload a PDF, query it with natural language, and get the most
+                    relevant excerpts instantly.
+                </p>
+            </div>
+            <div class="status-card">
+                <p class="status-label">Current session</p>
+                <p id="document-status" class="status-value">No document loaded</p>
+                <p class="status-note">
+                    The interface uses keyword retrieval (TF-IDF + cosine similarity),
+                    not an LLM.
+                </p>
+            </div>
+        </section>
+
+        <section class="workflow-panel">
+            <article class="card upload-card">
+                <h2>1. Upload a PDF</h2>
+                <div id="upload-area" class="drop-zone">
+                    <p>Drag & drop a PDF here, or click to browse.</p>
+                    <p class="muted">Supported format: .pdf</p>
+                    <input id="pdf-file" type="file" accept="application/pdf" />
+                </div>
+                <button id="upload-btn" class="primary-btn">Upload document</button>
+                <p id="upload-feedback" class="feedback"></p>
+            </article>
+
+            <article class="card question-card">
+                <h2>2. Ask a question</h2>
+                <form id="question-form">
+                    <label for="question">Your question</label>
+                    <input id="question" type="text" placeholder="What does the document say about..."
+                        autocomplete="off" />
+
+                    <label for="top-k" class="slider-label">
+                        Maximum excerpts: <span id="top-k-value">3</span>
+                    </label>
+                    <input id="top-k" type="range" min="1" max="6" value="3" />
+
+                    <button type="submit" class="primary-btn" id="ask-btn">Get answer</button>
+                </form>
+                <p id="question-feedback" class="feedback"></p>
+            </article>
+        </section>
+
+        <section class="results-panel">
+            <div class="results-header">
+                <h2>Answer results</h2>
+                <p id="answer-state">Upload a document to begin.</p>
+            </div>
+            <div id="results" class="results-grid"></div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
